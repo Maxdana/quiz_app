@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/questions.dart';
 import '../state/quiz_scope.dart';
+import '../widgets/score_badge.dart';
 
 class QuizScreen extends StatefulWidget {
   const QuizScreen({super.key});
@@ -15,6 +16,8 @@ class _QuizScreenState extends State<QuizScreen> {
 
   @override
   Widget build(BuildContext context) {
+    debugPrint('build: QuizScreen');
+
     final state = QuizScope.of(context);
 
     final index = confirmed
@@ -23,21 +26,11 @@ class _QuizScreenState extends State<QuizScreen> {
 
     final question = questions[index];
 
-    int score = 0;
-    for (int i = 0; i < state.answers.length; i++) {
-      if (state.answers[i] == questions[i].correctAnswer) {
-        score++;
-      }
-    }
-
     return Scaffold(
       appBar: AppBar(
         title: Text('Питання ${index + 1} з ${questions.length}'),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text('Бали: $score'),
-          ),
+        actions: const [
+          ScoreBadge(),
         ],
       ),
       body: Padding(

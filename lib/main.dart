@@ -26,6 +26,7 @@ class _QuizAppState extends State<QuizApp> {
 
   @override
   Widget build(BuildContext context) {
+    debugPrint('build: QuizApp');
     return QuizScope(
       quizState: quizState,
       child: MaterialApp(

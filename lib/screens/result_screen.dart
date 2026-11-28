@@ -7,6 +7,7 @@ class ResultScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    debugPrint('build: ResultScreen');
     final state = QuizScope.of(context);
     final answers = state.answers;
 
