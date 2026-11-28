@@ -1,17 +1,9 @@
 import 'package:flutter/material.dart';
 import '../models/questions.dart';
+import '../state/quiz_scope.dart';
 
 class QuizScreen extends StatefulWidget {
-  final List<int> answers;
-  final VoidCallback onChanged;
-  final ValueChanged<int> onAnswer;
-
-  const QuizScreen({
-    super.key,
-    required this.answers,
-    required this.onChanged,
-    required this.onAnswer,
-  });
+  const QuizScreen({super.key});
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
@@ -23,15 +15,17 @@ class _QuizScreenState extends State<QuizScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final state = QuizScope.of(context);
+
     final index = confirmed
-        ? widget.answers.length - 1
-        : widget.answers.length;
+        ? state.answers.length - 1
+        : state.answers.length;
 
     final question = questions[index];
 
     int score = 0;
-    for (int i = 0; i < widget.answers.length; i++) {
-      if (widget.answers[i] == questions[i].correctAnswer) {
+    for (int i = 0; i < state.answers.length; i++) {
+      if (state.answers[i] == questions[i].correctAnswer) {
         score++;
       }
     }
@@ -73,12 +67,13 @@ class _QuizScreenState extends State<QuizScreen> {
                                 ? Colors.blue.shade200
                                 : Colors.white,
                     foregroundColor: Colors.black,
-                    disabledBackgroundColor: i == question.correctAnswer
-    ? Colors.green
-    : i == selectedAnswer
-        ? Colors.red
-        : Colors.white,
-disabledForegroundColor: Colors.black,
+                    disabledBackgroundColor:
+                        i == question.correctAnswer
+                            ? Colors.green
+                            : i == selectedAnswer
+                                ? Colors.red
+                                : Colors.white,
+                    disabledForegroundColor: Colors.black,
                   ),
                   onPressed: confirmed
                       ? null
@@ -111,13 +106,13 @@ disabledForegroundColor: Colors.black,
                         setState(() {
                           confirmed = true;
                         });
-                        widget.onAnswer(selectedAnswer!);
+                        state.addAnswer(selectedAnswer!);
                       } else {
                         setState(() {
                           selectedAnswer = null;
                           confirmed = false;
                         });
-                        widget.onChanged();
+                        state.nextQuestion();
                       }
                     },
               child: Text(

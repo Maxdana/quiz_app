@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import '../models/questions.dart';
+import '../state/quiz_scope.dart';
 
 class ResultScreen extends StatelessWidget {
-  final List<int> answers;
-  final VoidCallback onRestart;
-
-  const ResultScreen({
-    super.key,
-    required this.answers,
-    required this.onRestart,
-  });
+  const ResultScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final state = QuizScope.of(context);
+    final answers = state.answers;
+
     int score = 0;
 
     for (int i = 0; i < answers.length; i++) {
@@ -83,7 +80,7 @@ class ResultScreen extends StatelessWidget {
               backgroundColor: Colors.indigo.shade900,
               foregroundColor: Colors.white,
             ),
-            onPressed: onRestart,
+            onPressed: state.restart,
             child: const Text('Пройти ще раз'),
           ),
         ],
