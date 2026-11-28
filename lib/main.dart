@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'models/questions.dart';
 import 'screens/quiz_screen.dart';
+import 'screens/result_screen.dart';
 
 void main() {
   runApp(const QuizApp());
@@ -30,11 +31,15 @@ class _QuizAppState extends State<QuizApp> {
         ),
       ),
       home: finished
-          ? const Scaffold(
-              body: Center(
-                child: Text('Вікторину завершено'),
-              ),
-            )
+    ? ResultScreen(
+        answers: answers,
+        onRestart: () {
+          setState(() {
+            answers.clear();
+            finished = false;
+          });
+        },
+      )
           : QuizScreen(
               answers: answers,
               onAnswer: (answer) {
